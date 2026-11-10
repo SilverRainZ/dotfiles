@@ -15,3 +15,6 @@ extensions/*
 !extensions/exit-command.ts
 !extensions/notify.json
 !extensions/codex-context.ts
+!extensions/notify-session.ts
+!extensions/pi-open-tui.ts
+!extensions/pi-tidy.ts

@@ -19,7 +19,7 @@
     "args": [
       "--no-video",
       "--really-quiet",
-      "/home/la/git/dotfiles/config/pi/npm/node_modules/@yukikisaku/pi-tmux-status/assets/notification.mp3"
+      "/home/la/git/pi-patches-1.6/pi-tmux-status/assets/notification.mp3"
     ]
   },
   "naming": {

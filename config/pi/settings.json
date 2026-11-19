@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.7.0",
   "theme": "nord",
   "defaultProvider": "gilabs",
   "defaultModel": "gpt-6.1-sol",
@@ -48,7 +48,6 @@
     "npm:pi-simplify",
     "npm:context-mode",
     "npm:pi-context-view",
-    "npm:pi-tidy",
     "npm:@spences10/pi-themes"
   ],
   "terminal": {},

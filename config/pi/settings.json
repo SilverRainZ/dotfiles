@@ -12,16 +12,21 @@
   },
   "httpProxy": "http://127.0.0.1:1080",
   "enableInstallTelemetry": false,
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "tuiMode": "fullscreen",
   "treeFilterMode": "no-tools",
   "enabledModels": [
     "kimi-coding/k3-256k",
     "kimi-coding/k3",
+    "kimi-coding/k3.1-pro",
+    "kimi-coding/k3.1-pro-highspeed",
     "gilabs/gpt-6.1-sol",
     "gilabs/gpt-6-astra",
     "deepseek/deepseek-flash",
-    "deepseek/deepseek-v4-pro"
+    "deepseek/deepseek-v4-pro",
+    "openai-codex/gpt-6-astra",
+    "openai-codex/gpt-6.1-sol",
+    "openai-codex/gpt-6-luna"
   ],
   "tidy": {
     "userMessageStyle": "off",
@@ -33,11 +38,7 @@
   "packages": [
     "npm:pi-web-access",
     "npm:@narumitw/pi-usage@0.68.0",
-    "npm:pi-open-tui@0.3.11",
-    "npm:@tintinweb/pi-subagents@0.23.1",
-    "npm:pi-claude-bridge@0.9.3",
-    "npm:@yukikisaku/pi-tmux-status@0.2.0",
-    "npm:@narumitw/pi-btw@0.62.0",
+    "npm:@tintinweb/pi-subagents@0.26.3",
     "npm:@juicesharp/rpiv-btw@2.15.0",
     "npm:resume-from",
     "npm:@inobit/pi-undo",
@@ -53,5 +54,12 @@
   "terminal": {},
   "compaction": {
     "keepRecentTokens": 40000
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:@inobit/pi-undo\",\"scope\":\"user\"}": "0.1.3",
+    "{\"source\":\"npm:pi-memory\",\"scope\":\"user\"}": "0.4.2",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.8.4",
+    "{\"source\":\"npm:@tintinweb/pi-subagents@0.26.3\",\"scope\":\"user\"}": "0.26.3"
   }
 }

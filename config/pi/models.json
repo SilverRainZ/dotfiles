@@ -5,6 +5,12 @@
       "modelOverrides": {
         "gpt-5.6-terra": {
           "contextWindow": 1000000
+        },
+        "gpt-6-luna": {
+          "contextWindow": 1000000
+        },
+        "gpt-6.1-sol": {
+          "contextWindow": 1000000
         }
       }
     },

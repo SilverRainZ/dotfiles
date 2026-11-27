@@ -5,7 +5,11 @@
   "defaultModel": "gpt-6.1-sol",
   "defaultThinkingLevel": "high",
   "defaultTools": [
-    "+codemode"
+    "+codemode",
+    "+Agent",
+    "+SubagentWorkflow",
+    "+get_subagent_result",
+    "+steer_subagent"
   ],
   "modelThinkingLevels": {
     "deepseek/deepseek-flash": "medium"

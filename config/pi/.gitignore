@@ -21,3 +21,6 @@ extensions/*
 !extensions/pi-tmux-status.ts
 !extensions/pi-open-tui.ts
 !extensions/pi-tidy.ts
+crashes.json
+pi-web-access/
+claude-bridge-diag.log

@@ -43,7 +43,10 @@
   "packages": [
     "npm:pi-web-access",
     "npm:@narumitw/pi-usage@0.68.0",
-    "npm:@tintinweb/pi-subagents@0.26.3",
+    {
+      "source": "npm:@tintinweb/pi-subagents@0.26.3",
+      "extensions": []
+    },
     "npm:@juicesharp/rpiv-btw@2.15.0",
     "npm:resume-from",
     "npm:@inobit/pi-undo",
@@ -56,6 +59,9 @@
     "npm:pi-context-view",
     "npm:@spences10/pi-themes",
     "npm:pi-antigravity-acp@0.2.2"
+  ],
+  "extensions": [
+    "./npm/node_modules/@tintinweb/pi-subagents/dist/index.js"
   ],
   "terminal": {},
   "compaction": {

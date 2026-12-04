@@ -20,7 +20,7 @@ Terminal                kitty_ and Alacritty_
 Terminal multiplexer    tmux_
 Editor                  Neovim_
 IRC client              Srain_
-Coding Agent            OpenCode_, ClaudeCode_, Codex and Pi_
+Coding Agent            OpenCode_, ClaudeCode_, Codex, Pi_, and Antigravity_
 AI Assistant            Hermes
 ======================= ========================================================
 
@@ -34,6 +34,7 @@ AI Assistant            Hermes
 .. _OpenCode: config/opencode/
 .. _ClaudeCode: home/.claude/
 .. _Pi: config/pi/
+.. _Antigravity: home/.gemini/
 
 Agents & Skills
 ----------------

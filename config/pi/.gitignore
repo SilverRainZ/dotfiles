@@ -23,4 +23,5 @@ extensions/*
 !extensions/pi-tidy.ts
 crashes.json
 pi-web-access/
+antigravity/
 claude-bridge-diag.log

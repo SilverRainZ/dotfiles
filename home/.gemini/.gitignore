@@ -1,0 +1,10 @@
+*
+!.gitignore
+!config/
+config/*
+!config/AGENTS.md
+!antigravity-cli/
+antigravity-cli/*
+# Keep machine-local settings untracked until upstream separates local state.
+# https://github.com/google-antigravity/antigravity-cli/issues/1933
+antigravity-cli/settings.json

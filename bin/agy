@@ -1,0 +1,6 @@
+#!/bin/bash
+
+exec env \
+    http_proxy="socks5h://127.0.0.1:1080" \
+    https_proxy="socks5h://127.0.0.1:1080" \
+    /usr/bin/agy "$@"

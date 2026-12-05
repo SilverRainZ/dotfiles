@@ -14,7 +14,6 @@
 
 ## 项目约定
 
-- 当输出 Python 代码时，请依照 `~/git/sphinxnotes/any/ruff.toml` 描述的格式
 - 当我要求实现某个功能时，除非说明在当前目录修改，否则默认创建一个新的 git worktree
 - 完成代码改动后，运行项目对应的测试和 lint 命令确认无误
 - 复杂或独立的子任务优先委派给 subagent 执行
@@ -29,8 +28,22 @@
 - `pacman -S`、`pip install`、`flatpak install` 需要 approve
 - `uv pip install` 这种在 venv 里的不需要 approve
 
+## 禁止事项
 
-## 记忆 (pi-memory)
+- 永远不许执行 `git reset --hard` 和 `git restore` 操作
+- 除非我明确要求，否则不得执行 `git commit --ammed`、`git push`、`git rebase`
+- 此类禁止事项的允许没有延续性，同会话的下次执行依然需要我的批准
+
+
+## 工具使用规则
+
+各种工具的特定用法，模型使用工具时应优先参考这里的说明。
+
+### Pi Coding Agent
+
+只有 Pi Coding Agent 才需要关注这一节。
+
+#### 记忆 (pi-memory)
 
 三层分工，不得混用：
 
@@ -40,8 +53,13 @@
 
 晋升流程：MEMORY.md 条目稳定后，由我过目确认 → 写进 AGENTS.md（全局或项目级）→ `memory_forget` 清掉原条目（有 recovery 兜底）。
 
-## 禁止事项
+#### context-mode
 
-- 永远不许执行 `git reset --hard` 和 `git restore` 操作
-- 除非我明确要求，否则不得执行 `git commit --ammed`、`git push`、`git rebase`
-- 此类禁止事项的允许没有延续性，同会话的下次执行依然需要我的批准
+- `ctx_resume` 恢复**当前** session 时裸调 `ctx_resume({})`,绝不传 `session: ""`(空串会报错);schema 里 `session`/`seq` 无文档,不要零值填充可选参数
+- 同理,所有 MCP/扩展工具的可选参数:不知道值就**省略**,不要猜 `0`/`1`/`""`
+
+#### 多会话协作 (pi-intercom)
+
+- `send` / `ask` 必须**同时**带 `to`(或 `cwd`)和 `message`;只传 `to` 不传内容会直接报错
+- 只想确认对方是否在线时,用 `list` / `list-cwd` / `status` 探测,不要发空 `send`
+- 报错 `"Missing 'to' or 'cwd', or missing 'message' parameter"` 不会指明缺哪个参数,自查:`to`/`cwd` 至少一个 + `message` 必填

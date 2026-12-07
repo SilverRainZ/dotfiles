@@ -56,6 +56,18 @@
           "input": [
             "text"
           ]
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "gpt-6-luna",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "xhigh": "xhigh"
+          },
+          "contextWindow": 1000000,
+          "input": [
+            "text"
+          ]
         }
       ]
     }

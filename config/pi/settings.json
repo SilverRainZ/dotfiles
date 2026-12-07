@@ -21,17 +21,15 @@
   "treeFilterMode": "no-tools",
   "enabledModels": [
     "kimi-coding/k3-256k",
-    "kimi-coding/k3",
     "kimi-coding/k3.1-pro",
-    "kimi-coding/k3.1-pro-highspeed",
-    "gilabs/gpt-6.1-sol",
-    "gilabs/gpt-6-astra",
     "deepseek/deepseek-flash",
-    "deepseek/deepseek-v4-pro",
-    "openai-codex/gpt-6-astra",
     "openai-codex/gpt-6.1-sol",
     "openai-codex/gpt-6-luna",
-    "antigravity/*"
+    "gilabs/gpt-6.1-sol",
+    "gilabs/gpt-6-luna",
+    "antigravity/gemini-4-neon",
+    "antigravity/gemini-4-carbon",
+    "antigravity/claude-opus-5-5"
   ],
   "tidy": {
     "userMessageStyle": "off",

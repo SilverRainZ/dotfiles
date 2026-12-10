@@ -40,7 +40,7 @@
   },
   "packages": [
     "npm:pi-web-access",
-    "npm:@narumitw/pi-usage@0.68.0",
+    "npm:@narumitw/pi-usage@0.71.1",
     {
       "source": "npm:@tintinweb/pi-subagents@0.26.3",
       "extensions": []
@@ -48,13 +48,13 @@
     "npm:@juicesharp/rpiv-btw@2.15.0",
     "npm:resume-from",
     "npm:@inobit/pi-undo",
-    "npm:pi-background",
+    "npm:pi-background@0.4.13",
     "npm:pi-memory",
     "npm:pi-intercom",
     "npm:@plannotator/pi-extension",
     "npm:pi-simplify",
     "npm:context-mode",
-    "npm:pi-context-view",
+    "npm:pi-context-view@0.9.1",
     "npm:@spences10/pi-themes",
     {
       "source": "npm:pi-agy-acp@0.2.9",

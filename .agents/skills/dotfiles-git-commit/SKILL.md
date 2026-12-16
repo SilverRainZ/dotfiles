@@ -33,7 +33,7 @@ git diff --cached --name-only
 | `config/chromium-flags.conf` | `chromium` |
 | `home/.*` | 按文件名取，如 `zshrc` → `sh`、`gitconfig` → `git`、`vimrc` → `vim`、`bashrc` → `sh` |
 | `bin/` | `bin` |
-| `agents/` | 按子路径取，如 `agents/AGENTS.md` → `agents`、`agents/skills/` → `skills` |
+| `agents/` | `agents`，这里只提交 aifiles submodule 指针；内部内容需先在子仓库单独提交 |
 | `README.rst` | `README` |
 | `.gitignore`、`.gitattributes` | `gitattributes` 或 `gitignore` |
 | `Makefile`、`deploy.sh`、`archpkgs.txt` 等根目录文件 | `dotfiles` 或 `scripts` |

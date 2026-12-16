@@ -2,7 +2,7 @@
 dotfiles
 ========
 
-Dotfiles — then tools and prompts joined.
+Configuration files of the software I use.
 
 I use...
 ========
@@ -36,33 +36,37 @@ AI Assistant            Hermes
 .. _Pi: config/pi/
 .. _Antigravity: home/.gemini/
 
-Agents & Skills
-----------------
+AI assets
+---------
 
-================================ ==============================================
-`pragmatic-oneshot`_             pragmatic terminal task executor
-`aur-to-archlinuxcn`_            add AUR packages to archlinuxcn repo
-`general-git-commit`_            general git commit workflow, lower priority
-`grill-me`_                      interview the user relentlessly about a plan
-                                 or design
-`model-co-authors`_              AI model co-author info for git commit
-`sphinxnotes-changelog`_         write and maintain changelogs for sphinxnotes
-                                 projects
-`sphinxnotes-release`_           release workflow for sphinxnotes projects
-`sphinxnotes-template-update`_   update sphinxnotes project from cookiecutter
-                                 template
-================================ ==============================================
+``agents/`` is the `aifiles`_ Git submodule. Shared instructions, agent
+definitions, skills and prompt templates are documented there. Application
+configuration and deployment remain in dotfiles.
 
-.. _pragmatic-oneshot: agents/agents/pragmatic-oneshot.md
-.. _aur-to-archlinuxcn: agents/skills/aur-to-archlinuxcn/SKILL.md
-.. _general-git-commit: agents/skills/general-git-commit/SKILL.md
-.. _grill-me: agents/skills/grill-me/SKILL.md
-.. _model-co-authors: agents/skills/model-co-authors/SKILL.md
-.. _sphinxnotes-changelog: agents/skills/sphinxnotes-changelog/SKILL.md
-.. _sphinxnotes-release: agents/skills/sphinxnotes-release/SKILL.md
-.. _sphinxnotes-template-update: agents/skills/sphinxnotes-template-update/SKILL.md
+.. _aifiles: https://github.com/SilverRainZ/aifiles
 
 How to?
 =======
 
-Run ``./deploy.sh`` to deploy dotfiles via soft link.
+Clone with the pinned aifiles submodule::
+
+    git clone --recurse-submodules git@github.com:SilverRainZ/dotfiles.git
+    cd dotfiles
+    ./deploy.sh
+
+For an existing checkout, initialize or synchronize the pinned submodule before
+deploying::
+
+    git submodule update --init --recursive
+    ./deploy.sh
+
+All deployment is owned by ``deploy.sh`` here; aifiles has no separate deployment
+script. Deployment checks that the submodule is populated before creating any
+links. It does not fetch updates or install third-party skills. Ordinary files
+and links to different sources are not overwritten; resolve reported conflicts
+explicitly. Skills from other repositories are preserved.
+
+Shared asset changes are committed inside ``agents/`` first, followed by the
+submodule pointer update in dotfiles. The aifiles commit must be available on its
+remote before publishing the parent commit. A standalone ``~/git/aifiles``
+checkout and ``dotfiles/agents`` are independent working trees.

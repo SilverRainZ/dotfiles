@@ -1,15 +1,38 @@
 #!/bin/bash
+set -euo pipefail
+shopt -s nullglob
 
-cd "$(dirname "$0")"
+cd -- "$(dirname -- "$0")"
 
-LN_OPTS="-sf"
-[ "$1" = "-v" ] && LN_OPTS="$LN_OPTS -v"
+submodule_missing() {
+    echo 'Initialize the agents submodule first: git submodule update --init --recursive' >&2
+    exit 1
+}
+
+[[ -f agents/.git || -d agents/.git ]] || submodule_missing
+for file in agents/AGENTS.md agents/skill-lock.json; do
+    [[ -f $file ]] || submodule_missing
+done
+for directory in agents/agents agents/skills agents/prompts/pi agents/prompts/opencode; do
+    [[ -d $directory ]] || submodule_missing
+done
+
+LN_OPTS=(-sfn)
+if [[ ${1:-} == -v ]]; then
+    LN_OPTS+=(-v)
+fi
 
 relink(){
-    name=$(basename "$1")
-    mkdir -p "$2"
-    unlink "$2/$name" 2>/dev/null || true
-    ln $LN_OPTS "$PWD/$1" "$2"
+    local name=${3:-$(basename -- "$1")}
+    local target="$2/$name"
+    if [[ -e $target || -L $target ]]; then
+        if [[ ! -L $target || ! $target -ef "$PWD/$1" ]]; then
+            printf 'Refusing to replace existing path: %s\n' "$target" >&2
+            return 1
+        fi
+    fi
+    mkdir -p -- "$2"
+    ln "${LN_OPTS[@]}" -- "$PWD/$1" "$target"
 }
 
 echo Installing home dotfiles...
@@ -30,6 +53,9 @@ done
 
 echo Installing Codex configuration...
 relink agents/AGENTS.md ~/.codex
+
+echo Installing shared skill manifest...
+relink agents/skill-lock.json ~/.agents .skill-lock.json
 
 echo Installing skills for general agents...
 for dir in agents/skills/*/; do

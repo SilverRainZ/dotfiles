@@ -9,23 +9,39 @@ Personal machine configuration managed as symlinks. `deploy.sh` (or `make deploy
 | `home/` | `~/` | Dotfiles: shell (`.*shrc`, `.profile`), `.gitconfig`, `.vimrc` |
 | `config/` | `~/.config/` | XDG app configs: sway, kitty, tmux, nvim, waybar, mako, yazi, pi, ... |
 | `bin/` | `~/bin` | User scripts |
-| `agents/` | manual symlinks | pi's global agent data (see below) |
+| `agents/` | via `deploy.sh` | aifiles Git submodule: shared instructions, agent definitions, skills and prompts |
 | `.agents/skills/` | auto-loaded by pi | Repo-local pi skills (e.g. `dotfiles-git-commit`) |
 | `archpkgs.txt` | — | Explicitly installed Arch packages; refresh with `make update-archpkgs` |
 
-The three top-level dirs are linked by `deploy.sh`; `agents/` is wired up by hand:
+Initialize `agents/` with `git submodule update --init --recursive` before deployment.
+`deploy.sh` checks the submodule before creating links; it never updates or fetches it.
+All deployment is owned by dotfiles; aifiles has no separate deployment script.
 
-- `agents/AGENTS.md` → `~/.config/pi/AGENTS.md` (AI agents' instructions, not repo-specific)
-- `agents/skills/<name>/` → `~/.agents/skills/<name>/` (own skills, one symlink each)
-- `agents/skill-lock.json` → `~/.agents/.skill-lock.json` (manifest of npx-installed third-party skills; restore on a fresh machine with `npx skills experimental_install`)
+- `agents/AGENTS.md` supplies Pi, Codex, Claude, Gemini, OpenCode and Mimocode instructions through the existing links.
+- `agents/skills/<name>/` → `~/.agents/skills/<name>/` and `~/.claude/skills/<name>/` (own skills, one symlink each).
+- `agents/agents/` supplies `~/.agents/agents/`.
+- `agents/skill-lock.json` → `~/.agents/.skill-lock.json` (manifest of npx-installed third-party skills; restore explicitly with `npx skills experimental_install`).
+- `config/pi/prompts` and `config/opencode/commands` link to `agents/prompts/`; Mimocode reuses the OpenCode commands.
 
-Third-party skills installed via npx are not vendored — only the lock file is tracked. Own or locally modified skills live in `agents/skills/`.
+Third-party skills installed via npx are not vendored — only the lock file is tracked.
+Own or locally modified skills live in `agents/skills/`, including their scripts and tests.
+Application settings, extensions and user commands stay in dotfiles; project-specific instructions and `.agents/skills/` also stay here.
+Deployment refuses to overwrite ordinary files or links to different sources and preserves unrelated skills.
 
 ## Commits
 
 Follow the `dotfiles-git-commit` skill: one intent per commit, `<scope>: <description>` subjects, show the commit plan and wait for approval. Co-author lines per the `model-co-authors` skill.
 
+Commit shared-asset changes inside `agents/` first, then update the submodule pointer in dotfiles. The referenced aifiles commit must be available on its remote before publishing the parent commit. A standalone `~/git/aifiles` checkout does not share uncommitted changes with the submodule.
+
 Keep runtime state out of the repo: `config/pi/mcp.log`, `config/pi/intercom/`, and similar live in `.gitignore`, not history.
+
+## Validation
+
+- `python -m unittest discover -s tests -p 'test_*.py'`: isolated deployment tests using local Git/submodule fixtures and a synthetic HOME.
+- `python -m unittest discover -s agents/skills/tmux-preview/tests`: skill integration tests.
+- `node --test tests/*.test.mjs`: Pi extension tests, when present.
+- `bash -n deploy.sh`; run ShellCheck when available.
 
 ## Application Configuration Preference
 

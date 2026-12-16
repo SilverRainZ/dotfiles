@@ -19,7 +19,7 @@ extensions/*
 !extensions/pi-open-tui.ts
 !extensions/pi-tidy.ts
 !extensions/pi-tmux-status.ts
-!extensions/pi-agy-acp.ts
+!extensions/pi-antigravity-acp.ts
 !extensions/pi-open-tui.ts
 !extensions/pi-tidy.ts
 crashes.json

@@ -20,8 +20,6 @@
   "tuiMode": "fullscreen",
   "treeFilterMode": "no-tools",
   "enabledModels": [
-    "kimi-coding/k3-256k",
-    "kimi-coding/k3.1-pro",
     "deepseek/deepseek-flash",
     "openai-codex/gpt-6.1-sol",
     "openai-codex/gpt-6-luna",

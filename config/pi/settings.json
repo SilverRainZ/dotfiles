@@ -21,10 +21,8 @@
   "treeFilterMode": "no-tools",
   "enabledModels": [
     "deepseek/deepseek-flash",
-    "openai-codex/gpt-6.1-sol",
-    "openai-codex/gpt-6-luna",
-    "gilabs/gpt-6.1-sol",
-    "gilabs/gpt-6-luna",
+    "openai-codex/gpt-6.3-astra",
+    "gilabs/gpt-6-astra",
     "google-ai-ultra/gemini-4-neon",
     "google-ai-ultra/gemini-4-carbon",
     "google-ai-ultra/gemini-4-hydrogen"

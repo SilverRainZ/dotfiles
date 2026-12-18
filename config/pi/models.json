@@ -3,6 +3,9 @@
   "providers": {
     "openai-codex": {
       "modelOverrides": {
+        "gpt-6.3-astra": {
+          "contextWindow": 1000000
+        },
         "gpt-5.6-terra": {
           "contextWindow": 1000000,
           "thinkingLevelMap": {
